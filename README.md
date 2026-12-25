@@ -17,7 +17,8 @@ In short, this is a bare-metal quadcopter/drone project built entirely from the 
 
 ## Specifications
 
-   Dimensions of the drone: 12x12x3 inches (to be updated as later revissions occur)
+   [V3 frame CAD and printing notes](3d-frame/README.md) cover the 168.35 × 181.35 × 14.00 mm bare frame and the motor fit sample.
+
    Brushed DC motors
    LP9110s motor drivers
    F103RB microcontroler
