@@ -20,7 +20,7 @@ Import both STLs in millimeters at 100% scale, flat side down. Print the [2.07 c
 
 <img src="motor-fit.jpg" alt="Split motor collar with a recessed tie groove and a lead channel at the base" width="420">
 
-1. Check that the motor seats on the shoulder 2.8 mm above the bed. If the fit needs adjustment, change `MOTOR_BORE` in [build_v3.py](build_v3.py) and regenerate both parts.
+1. Check that the motor seats on the shoulder 2.8 mm above the bed. If the fit needs adjustment, test the new bore diameter on the sample before applying it to all four mounts in the [Blender model](dronebody-v3.blend).
 2. Pass the leads through the bottom exit, lay them in the 3.6 mm wide × 1.6 mm deep underside channel and bring them up through the nearest arm opening. Inspect the short bridge over the channel for sag or sharp edges. Secure the leads along a side rail.
 3. Try a 2.5 mm wide cable tie in the 3.3 mm wide collar groove. Check for cracking, rotation and axial slip with the actual motor. The split collar and tie are an untested retention design.
 4. On the full frame, align the board’s long axis front to back and check underside clearances with spacers in place.
@@ -35,12 +35,6 @@ Import both STLs in millimeters at 100% scale, flat side down. Print the [2.07 c
 
 Before powering the assembly, check the printed bore fit and axial retention with the actual motors. Check that the lead exit passes the connector or unterminated leads as assembled, and keep the leads clear of the propellers. Verify the motor shaft and prop hub fit, and check motor current and thrust with the actual drivers and battery before flight testing. Physical fit, strength, and flight performance have yet to be tested.
 
-## Regenerate
+## Model checks
 
-Run from this directory using Blender 5.2. The generator imports primitives and hardware dimensions from [build_frame.py](build_frame.py), the original v2 generator. Save manual edits to the Blender mesh under another name before rebuilding. The command overwrites the v3 Blender file and both v3 STLs.
-
-```sh
-blender -b --factory-startup --python-exit-code 1 --python build_v3.py
-```
-
-Before export the generator checks each part for a single connected shell, consistent normals, positive volume, degenerate triangles and intersections between nonadjacent faces. It also probes the bores, motor seats, collar splits, tie grooves, lead channels, strap slots and board clearance. These geometry checks do not measure stiffness or thrust margin.
+Both parts passed mesh checks in Blender 5.2 before export. Each has a single connected shell, consistent normals and positive volume. Checks found no degenerate triangles or intersections between nonadjacent faces. Additional checks covered the bores, motor seats, collar splits, tie grooves, lead channels, strap slots and board clearance. These geometry checks do not measure stiffness or thrust margin.

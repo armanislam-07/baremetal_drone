@@ -4,3 +4,5 @@ todo
 tests/
 
 __pycache__/
+/3d-frame/build_frame.py
+/3d-frame/build_v3.py
